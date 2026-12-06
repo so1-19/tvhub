@@ -1,0 +1,27 @@
+name: Sync tvhub
+
+on:
+  schedule:
+    # 03:00 Asia/Shanghai every day
+    - cron: '0 19 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Merge playlists
+        run: python3 scripts/merge.py
+      - name: Commit if changed
+        run: |
+          git config user.email "sync@tvhub.local"
+          git config user.name "tvhub sync"
+          git add tvhub.m3u groups
+          git diff --cached --quiet || git commit -m "Sync tvhub.m3u from upstreams [skip ci]" && git push
