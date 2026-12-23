@@ -1,6 +1,6 @@
-rakuten: 48
+rakuten: 47
 samsungtvplus: 877
 plutotv: 649
-plex: 1076
+plex: 1075
 tubi: 276
-total: 2926
+total: 2924
